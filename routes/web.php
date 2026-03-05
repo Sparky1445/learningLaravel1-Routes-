@@ -1,16 +1,7 @@
+<?php
+//Now if someone tries to access URL that hasnt been defined then we use Fallback to handle it
+Route::fallback(function(){
+    return "<h1> This page is not available. Sorry!</h1>"
+});
 
-// Grouped Routes
-Route::prefix('page')->group(function(){
-    Route::get('/', function(){
-        return view('page.index');
-    })
-
-    Route::get('/about', function(){
-        return view('page.about');
-    });
-
-    Route::get('/contact', function(){
-        return view('page.contact');
-    });
-})
-
+?>
