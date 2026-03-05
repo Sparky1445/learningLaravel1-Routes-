@@ -29,3 +29,8 @@ Route::get('/post/{id?}/{comment?}', function (string $id = null, string $commen
 
 //Named Routes --> No matter what we change the link address ie /post/1 or /papaaoa/23 or whatever
 // The page will be called by its name which we gave above 
+
+
+Route::view('/about', 'about');
+
+Route::redirect('/about-us', '/about');
