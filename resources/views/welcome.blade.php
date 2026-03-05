@@ -8,6 +8,6 @@
 </head>
 <body>
     <h1>Welcome to Laravel</h1>
-    <a href="/post">Post</a>
+    <a href= '{{route('postMethod')}}'>Post</a>
 </body>
 </html>
