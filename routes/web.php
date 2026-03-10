@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\singleActionController;
 use Illuminate\Support\Facades\Route;
 
 function getUsers(){
@@ -10,9 +12,27 @@ function getUsers(){
     ];
 }
 
-Route::get('/', function () {
-    return view('test');
+Route::get("/profile/{id}", [UserController::class, 'showProfile'])->name('profile');
+Route::get("/home", [UserController::class, 'showHome'])->name('home');
+
+//Above two rotes can be clubbed together as they are part of the same controller
+
+// Route::controller(UserController::class)->group(function(){
+    // Route::get("/profile/{id}", 'showProfile')->name('profile');
+    // Route::get("/home", 'showHome')->name('home');
+// });
+
+Route::get("/single", singleActionController::class); //Only has one task to do
+
+Route::fallback(function(){
+    return "404 Not Found";
 });
+
+Route::get('/', function () {
+    return response("Hello World!",200);
+});
+
+
 
 Route::get("/users",function (){
     $username = "Atharwa";
